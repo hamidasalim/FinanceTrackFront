@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Container, TextField, Button, Typography } from "@mui/material";
+import { Container, TextField, Button, Typography, Box } from "@mui/material";
 
 export default function Login() {
     const [form, setForm] = useState({ username: "", password: "" });
@@ -14,7 +14,7 @@ export default function Login() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await login(form); // form = { username, password }
+            await login(form);
             navigate("/home");
         } catch (err) {
             alert("Invalid credentials");
@@ -46,6 +46,20 @@ export default function Login() {
                     Login
                 </Button>
             </form>
+
+            {/* Register section */}
+            <Box sx={{ textAlign: "center", mt: 3 }}>
+                <Typography variant="body2" color="text.secondary">
+                    Don’t have an account?
+                </Typography>
+                <Button
+                    variant="text"
+                    onClick={() => navigate("/register")}
+                    sx={{ mt: 1 }}
+                >
+                    Register
+                </Button>
+            </Box>
         </Container>
     );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Container, TextField, Button, Typography, MenuItem } from "@mui/material";
+import { Container, TextField, Button, Typography, MenuItem, Box } from "@mui/material";
 import axios from "../api/axios";
 
 export default function Register() {
@@ -66,6 +66,20 @@ export default function Register() {
           Register
         </Button>
       </form>
+
+      {/* Login section */}
+      <Box sx={{ textAlign: "center", mt: 3 }}>
+        <Typography variant="body2" color="text.secondary">
+          Already have an account?
+        </Typography>
+        <Button
+          variant="text"
+          onClick={() => navigate("/login")}
+          sx={{ mt: 1 }}
+        >
+          Login
+        </Button>
+      </Box>
     </Container>
   );
 }
