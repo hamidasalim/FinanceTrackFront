@@ -17,7 +17,7 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("/users", form); // backend expects username, password, role
+      await axios.post("/auth/register", form); // backend expects username, password, role
       alert("Registration successful!");
       navigate("/login");
     } catch (err) {
