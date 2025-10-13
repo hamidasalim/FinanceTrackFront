@@ -8,7 +8,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async ({ username, password }) => {
     try {
-      const res = await fetch("https://financetracker-qb8m.onrender.com/api/auth/login", {
+      const res = await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (userData) => {
-    await fetch("https://financetracker-qb8m.onrender.com/api/auth/register", {
+    await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      const res = await fetch("https://financetracker-qb8m.onrender.com/api/users/me", {
+      const res = await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/users/me", {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,

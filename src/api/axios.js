@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://financetracker-qb8m.onrender.com/api",
+  baseURL: "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api",
 });
 
 // Automatically attach JWT to each request
