@@ -1,42 +1,81 @@
 import { createContext, useContext, useState } from "react";
-import api from "../api/axios"; // optional: use axios with token if you have it
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")) || null);
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem("user")) || null
+  );
 
+  // --- LOGIN ---
   const login = async ({ username, password }) => {
-    try {
-      const res = await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/login", {
+    const res = await fetch(
+      "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/login",
+      {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
-      });
+      }
 
-      if (!res.ok) throw new Error("Login failed");
+      /*     const res = await fetch(
+     "http://localhost:8080/api/auth/login",
+     {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({ username, password }),
+     } 
+  */
 
-      const data = await res.json();
 
-      // Save JWT token in localStorage
-      localStorage.setItem("token", data.token);
+    );
 
-      // Keep existing behavior
-      setUser(data.user);
+    // Safely parse JSON only if there is content
+    let data = {};
+    try {
+      const text = await res.text();
+      if (text) data = JSON.parse(text);
     } catch (err) {
-      console.error(err);
-      throw err; // propagate error to Login.jsx
+      console.error("Failed to parse JSON:", err);
     }
+
+    if (!res.ok) {
+      throw new Error(data.error || "Login failed"); // backend message or fallback
+    }
+
+    // Success → save token and user
+    localStorage.setItem("token", data.token);
+    setUser(data.user);
   };
 
-  const register = async (userData) => {
-    await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userData),
-    });
+
+  // --- REGISTER ---
+  const register = async ({ username, password, role }) => {
+    const res = await fetch(
+      "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/register",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password, role }),
+      }
+    );
+    /*     const res = await fetch(
+          "http://localhost:8080/api/auth/register",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, role }),
+          }
+        );
+     */
+
+    const data = await res.json();
+
+
+    if (!res.ok) {
+      throw new Error(data.error || "Registration failed");
+    }
+
+    return data;
   };
 
   const logout = () => {
@@ -44,18 +83,21 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  // --- NEW: Fetch current user from backend ---
+  // --- Fetch current user ---
   const fetchCurrentUser = async () => {
     try {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      const res = await fetch("https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/users/me", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await fetch(
+        "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/users/me",
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!res.ok) throw new Error("Failed to fetch current user");
 
@@ -68,7 +110,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, fetchCurrentUser }}>
+    <AuthContext.Provider
+      value={{ user, login, register, logout, fetchCurrentUser }}
+    >
       {children}
     </AuthContext.Provider>
   );
