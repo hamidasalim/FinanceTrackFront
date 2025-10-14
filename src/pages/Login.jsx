@@ -39,8 +39,6 @@ export default function Login() {
   // 👇 Demo credentials (example users)
   const demoAccounts = [
     { role: "Admin", username: "jslim", password: "Password123!" },
-    { role: "Manager", username: "manager_demo", password: "manager123" },
-    { role: "Employee", username: "employee_demo", password: "employee123" },
   ];
 
   const handleFillCredentials = (username, password) => {
