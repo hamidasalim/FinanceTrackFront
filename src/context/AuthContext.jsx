@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   // --- LOGIN ---
   const login = async ({ username, password }) => {
     const res = await fetch(
-      "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/login",
+      "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/auth/login",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
   // --- REGISTER ---
   const register = async ({ username, password, role }) => {
     const res = await fetch(
-      "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/auth/register",
+      "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/auth/register",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }) => {
       if (!token) return;
 
       const res = await fetch(
-        "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api/users/me",
+        "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/users/me",
         {
           headers: {
             "Content-Type": "application/json",

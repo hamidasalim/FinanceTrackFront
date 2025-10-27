@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://close-nisse-hamidasalim-1d1b54ce.koyeb.app/api",
+  baseURL: "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api",
 });
 
 // Automatically attach JWT to each request
