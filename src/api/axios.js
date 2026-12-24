@@ -3,7 +3,7 @@ import axios from "axios";
 // Set VITE_API_URL in .env to use another backend
 export const API_URL =
   import.meta.env.VITE_API_URL ||
-  "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api";
+  "http://localhost:8080/api";
 
 const api = axios.create({
   baseURL: API_URL,

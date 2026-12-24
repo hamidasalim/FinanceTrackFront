@@ -2,7 +2,7 @@
 
 React interface for FinTrack, an app for tracking company expenses by department.
 
-**[Live demo](https://financretrackfront.netlify.app)** · **[API code](https://github.com/hamidasalim/FinanceTracker-)**
+**[API code](https://github.com/hamidasalim/FinanceTracker-)**
 
 | Expenses | Departments |
 |---|---|
@@ -22,8 +22,9 @@ Start the [API](https://github.com/hamidasalim/FinanceTracker-) first, then:
 
 ```bash
 npm install
-cp .env.example .env   # VITE_API_URL points to the local API
 npm run dev
 ```
 
-The app opens at http://localhost:5173. Without a `.env` file it uses the live demo's API.
+The app opens at http://localhost:5173. The **Use** button on the login page fills in the local admin account.
+
+It expects the API at `http://localhost:8080/api`. To use another address, copy `.env.example` to `.env` and change `VITE_API_URL`.
