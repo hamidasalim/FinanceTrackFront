@@ -41,13 +41,13 @@ export const AuthProvider = ({ children }) => {
 
 
   // --- REGISTER ---
-  const register = async ({ username, password, role }) => {
+  const register = async ({ username, password }) => {
     const res = await fetch(
       `${API_URL}/auth/register`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, role }),
+        body: JSON.stringify({ username, password }),
       }
     );
 

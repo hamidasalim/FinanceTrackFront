@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Container, TextField, Button, Typography, MenuItem, Box } from "@mui/material";
+import { Container, TextField, Button, Typography, Box } from "@mui/material";
 import { toast } from "react-toastify";
 import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
-  const [form, setForm] = useState({ username: "", password: "", role: "EMPLOYEE" });
+  const [form, setForm] = useState({ username: "", password: "" });
   const { register } = useAuth();
   const navigate = useNavigate();
 
@@ -32,11 +32,6 @@ export default function Register() {
         <form onSubmit={handleSubmit}>
           <TextField fullWidth margin="normal" label="Username" name="username" value={form.username} onChange={handleChange} required />
           <TextField fullWidth margin="normal" label="Password" type="password" name="password" value={form.password} onChange={handleChange} required />
-          <TextField fullWidth select margin="normal" label="Role" name="role" value={form.role} onChange={handleChange}>
-            <MenuItem value="ADMIN">Admin</MenuItem>
-            <MenuItem value="EMPLOYEE">Employee</MenuItem>
-            <MenuItem value="MANAGER">Manager</MenuItem>
-          </TextField>
           <Button type="submit" variant="contained" fullWidth sx={{ mt: 2, borderRadius: 2 }}>
             Register
           </Button>
