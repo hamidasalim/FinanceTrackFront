@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { API_URL } from "../api/axios";
 
 const AuthContext = createContext();
 
@@ -10,21 +11,12 @@ export const AuthProvider = ({ children }) => {
   // --- LOGIN ---
   const login = async ({ username, password }) => {
     const res = await fetch(
-      "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/auth/login",
+      `${API_URL}/auth/login`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
       }
-
-      /*     const res = await fetch(
-     "http://localhost:8080/api/auth/login",
-     {
-       method: "POST",
-       headers: { "Content-Type": "application/json" },
-       body: JSON.stringify({ username, password }),
-     } 
-  */
 
 
     );
@@ -51,22 +43,13 @@ export const AuthProvider = ({ children }) => {
   // --- REGISTER ---
   const register = async ({ username, password, role }) => {
     const res = await fetch(
-      "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/auth/register",
+      `${API_URL}/auth/register`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password, role }),
       }
     );
-    /*     const res = await fetch(
-          "http://localhost:8080/api/auth/register",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password, role }),
-          }
-        );
-     */
 
     const data = await res.json();
 
@@ -90,7 +73,7 @@ export const AuthProvider = ({ children }) => {
       if (!token) return;
 
       const res = await fetch(
-        "https://broad-sibby-neworgi-82d9c6d2.koyeb.app/api/users/me",
+        `${API_URL}/users/me`,
         {
           headers: {
             "Content-Type": "application/json",

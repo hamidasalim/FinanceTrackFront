@@ -1,16 +1,29 @@
-# React + Vite
+# FinTrack Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React interface for FinTrack, an app for tracking company expenses by department.
 
-Currently, two official plugins are available:
+**[Live demo](https://financretrackfront.netlify.app)** · **[API code](https://github.com/hamidasalim/FinanceTracker-)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Expenses | Departments |
+|---|---|
+| ![Expenses](docs/expenses.png) | ![Departments](docs/departments.png) |
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Register and log in, with protected pages
+- Create, edit and delete departments and expenses
+- Approved expenses are locked for editing
 
-## Expanding the ESLint configuration
+**Built with:** React 19, Vite, Material UI, React Router, Axios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it locally
+
+Start the [API](https://github.com/hamidasalim/FinanceTracker-) first, then:
+
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL points to the local API
+npm run dev
+```
+
+The app opens at http://localhost:5173. Without a `.env` file it uses the live demo's API.
